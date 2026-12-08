@@ -451,19 +451,93 @@ body:`<p>Writing every application from scratch is the fastest way to burn out a
 <p class="note">Allegory's Profile Vault keeps labeled, versioned statements, bios, and CVs, and can tailor them per opportunity, so your kit is always a click away.</p>`},
 
 // ---------------- MATERIALS ----------------
-{cat:"materials", kind:"Guide", id:"artist-statement", title:"Writing an artist statement you don't hate", dek:"A plain-language process for saying what your work is about, without the art-speak.",
-body:`<p>A good artist statement sounds like <strong>you</strong>, explaining your work to an interested person, not like a press release written by committee. Here's how to get there.</p>
-<h2>Answer three questions</h2>
-<ol><li><strong>What do you make?</strong> Medium, subject, and approach, in plain terms.</li>
-<li><strong>Why do you make it?</strong> The idea, question, or feeling behind the work.</li>
-<li><strong>How do you make it?</strong> Process or materials, but only the parts that matter to the meaning.</li></ol>
-<h2>Draft it like you'd say it</h2>
-<p>Record yourself describing your work to a friend, then transcribe it. The spoken version is almost always clearer and warmer than what you'd force onto the page. Edit from there.</p>
-<div class="keybox"><h4>Keep it honest</h4><ul>
-<li>Use concrete words over abstract ones ("I paint the marshes near my home," not "I interrogate liminal spaces").</li>
-<li>Cut any sentence you couldn't say out loud without wincing.</li>
-<li>Write a long version (250–300 words) and a short one (2–3 sentences).</li></ul></div>
-<p class="note">Your statement will evolve with your work, revisit it a couple of times a year, and keep the versions you like.</p>`},
+{cat:"materials", kind:"Guide", id:"artist-statement", title:"Artist statement examples, and how to write your own",
+dek:"Full artist statement examples for every medium, plus a plain-language way to write your own.",
+titleTag:"Artist Statement Examples for Every Medium | Allegory Art Studio",
+metaDescription:"Full artist statement examples for painting, sculpture, photography, printmaking, mixed media and more, plus a simple way to write your own in plain language.",
+updated:"2026-12-08",
+shortAnswer:"An artist statement explains what you make, why you make it and how, in your own words. Most run 100 to 300 words, written in the first person and in plain language, the way you'd describe your work to an interested visitor. Below are full examples for painting, sculpture, photography, printmaking, mixed media and more.",
+body:`<h2>How to write an artist statement</h2>
+<p>A good statement sounds like you talking to an interested person, not like a press release. Answer three questions in plain language:</p>
+<ol>
+<li><strong>What do you make?</strong> Your medium, subject and approach, said plainly.</li>
+<li><strong>Why do you make it?</strong> The idea, question or feeling behind the work.</li>
+<li><strong>How do you make it?</strong> Process and materials, but only where they change the meaning.</li>
+</ol>
+<h3>Draft it like you'd say it</h3>
+<p>Record yourself describing your work to a friend, then transcribe it and edit from there. The spoken version is usually clearer than anything written from a blank page.</p>
+<h3>Keep it concrete</h3>
+<p>Choose concrete words over abstract ones. "I paint the marshes near my home" tells a reader more than "I interrogate liminal spaces." Cut any sentence you wouldn't say out loud.</p>
+<h3>Keep a long and a short version</h3>
+<p>Write a full statement of 100 to 300 words for applications and your website, and two or three sentences for wall labels, social profiles and forms with tight limits. Revisit both a couple of times a year, and keep the versions you like.</p>
+<h2>Artist statement examples by medium</h2>
+<p>Each example is a complete statement written for a fictional artist, followed by a note on why it works. Borrow the structure, not the wording: a statement only works when it describes your own work in your own words.</p>
+<h3>Painting</h3>
+<p>I paint the salt marshes near my home, usually in the hour after sunrise when the water and the grass are the same color. I go back to the same few spots across the seasons, so each series becomes a record of one place changing: king tides, a drought summer, a new dock where there wasn't one before. I work in oil on linen, starting outdoors with small studies and finishing larger canvases in the studio. I keep the paint thin in the sky and water and build it up in the grass, so the surface does some of the work the color can't. I'm less interested in a perfect view than in how a familiar place looks different when you pay attention to it for years. I hope people leave the paintings noticing the edges of their own neighborhoods a little more.</p>
+<p class="note"><strong>Why it works:</strong> it opens with the subject and place in one plain sentence, mentions technique only where it shapes the meaning, and ends with what the viewer takes away.</p>
+<h3>Sculpture</h3>
+<p>I make sculpture from salvaged hardwood: floor joists, church pews and barn beams pulled from buildings slated for demolition. Each piece starts with the history of the wood. I keep the nail holes, saw marks and old paint, then carve and join new forms into it, so the finished sculpture holds two lives at once. Most of the work is human scale, between three and six feet tall, and meant to be walked around rather than seen from the front. Lately I've been making stacked forms that look like they could tip over but don't, which is how I think about the towns these materials come from. They have lost a lot and are still standing. I want viewers to notice the marks of earlier use, and to think about what disappears when a building comes down.</p>
+<p class="note"><strong>Why it works:</strong> the material is the idea, so process gets more room here than in most statements. Scale and how to view the work are stated plainly.</p>
+<h3>Photography</h3>
+<p>My photographs are portraits of people in the last hour of their shift: line cooks, night nurses, toll collectors, the man who closes the county pool. I shoot on medium format film with available light, and I ask each person to stand where they've spent the day rather than move to a better background. The pictures are slow to make. I usually visit a workplace three or four times before I bring a camera, and I give every sitter a print. I started the series after my father retired from thirty years of night shifts and couldn't describe what he'd done all that time in a way that felt big enough. These portraits are my attempt to give that kind of work its full weight, and to show tiredness as something honest rather than something to hide.</p>
+<p class="note"><strong>Why it works:</strong> it gives a personal reason for the series in two sentences without turning into a life story, and the list of sitters makes the subject concrete right away.</p>
+<h3>Printmaking</h3>
+<p>I make relief prints, mostly linocuts and woodcuts, of the plants that grow in vacant lots and sidewalk cracks in my city. I collect specimens on walks, press them, and draw from them until I know their shapes well enough to cut them in reverse. Printmaking suits the subject: weeds spread by repeating themselves, and so do prints. I print small editions of 10 to 20 on Japanese paper, often layering two or three blocks so the colors overlap the way leaves do. Some prints are exact botanical studies. Others repeat one plant across the sheet until it becomes a pattern. Together they make a kind of field guide to the places most people walk past. I want the work to make an ordinary plant feel worth a second look.</p>
+<p class="note"><strong>Why it works:</strong> it explains why the medium fits the subject, which answers "why prints?" before a juror can ask.</p>
+<h3>Mixed media</h3>
+<p>I make mixed media collages from family documents: recipe cards, letters, report cards and receipts that my grandmother kept in shoeboxes for sixty years. I scan and print the originals so they stay intact, then cut, layer and stitch the copies together with fabric from her sewing basket, thread, beeswax and gouache. Handwriting is the center of the work. I'm drawn to the way a person's handwriting changes over a lifetime, and to the notes people write in margins when they think no one will read them. Each collage is built around one document, and the layers around it come from the same year of her life. The work is about what families save, what they let go of, and how much of a person survives on paper.</p>
+<p class="note"><strong>Why it works:</strong> it names every material and ties each one to the meaning, so a long materials list never reads like inventory.</p>
+<h3>Ceramics</h3>
+<p>I make functional stoneware: mugs, bowls and serving dishes meant to be used every day and washed in a sink. I throw on the wheel and glaze with ash from the woodstove that heats my studio, so the colors shift with each winter's firewood. Oak gives a warm amber, and apple wood a pale green. I'm interested in the small rituals that happen around a table, and I design each form around one of them: a bowl wide enough to hold in two hands on a cold morning, a pitcher that pours without dripping. I sign every piece on the foot so people know a person made it. I'd like my pots to be the ones people reach for first, not the ones saved for guests.</p>
+<p class="note"><strong>Why it works:</strong> it shows that functional work can have a clear idea behind it, with specific forms as the evidence.</p>
+<h3>Textile and fiber art</h3>
+<p>I weave large wall pieces on a floor loom, using wool I dye with plants I grow or gather within a mile of my studio: indigo, marigold, black walnut and goldenrod. Each weaving is a map of one year in that mile. The colors come from what grew, so a wet summer and a dry one produce very different palettes. I record each dye batch and the weather in a notebook that hangs beside the finished piece. Weaving is slow, and that's part of the point. A piece can take four months, about the length of the season it records. I'm interested in how textiles have always carried information about place and time, and in work that asks viewers to slow down to the pace it was made at.</p>
+<p class="note"><strong>Why it works:</strong> it connects a slow process to the subject, and the dye notebook is the kind of specific detail readers remember.</p>
+<h3>Digital art and illustration</h3>
+<p>I make digital illustrations of imaginary small towns, drawn on a tablet and printed as archival giclées. Each town is assembled from details I collect on road trips: a water tower from one place, a diner sign from another, a church from a third. I draw them from a slight bird's eye view with every window lit, so the viewer can look into dozens of small scenes at once. The towns don't exist, but people often tell me they recognize them, and that response is what the work is about. I'm interested in how memory blends real places together, and how a made-up place can feel more like home than a photograph of a real one. Working digitally lets me build each town in layers over months and change one street without starting over.</p>
+<p class="note"><strong>Why it works:</strong> it names the tools without making them the point, and uses viewers' reactions as part of the idea.</p>
+<h2>Short artist statement examples</h2>
+<p>When a form allows only a few sentences, keep what you make and why, and drop the rest. Here are three of the statements above, cut to two sentences each:</p>
+<ul>
+<li><strong>Painting:</strong> I paint the salt marshes near my home in oil on linen, returning to the same few spots across the seasons. Each series records one place as it changes, and asks viewers to notice the edges of their own neighborhoods.</li>
+<li><strong>Photography:</strong> I photograph people in the last hour of their shift, on film, in the places where they've spent the day. The series gives everyday work its full weight.</li>
+<li><strong>Ceramics:</strong> I make functional stoneware glazed with ash from my studio's woodstove, so each winter's firewood changes the colors. Every form is designed around an everyday ritual, meant to be used rather than saved for guests.</li>
+</ul>
+<h2>Artist statement vs. artist bio</h2>
+<div class="g-table-wrap"><table class="g-table">
+<thead><tr><th></th><th>Artist statement</th><th>Artist bio</th></tr></thead>
+<tbody>
+<tr><td><strong>What it's about</strong></td><td>Your work: what you make, why and how</td><td>You: background, training and milestones</td></tr>
+<tr><td><strong>Voice</strong></td><td>First person ("I paint&hellip;")</td><td>Usually third person ("She paints&hellip;")</td></tr>
+<tr><td><strong>Length</strong></td><td>100 to 300 words, plus a version of two or three sentences</td><td>Versions of 50, 100 and 250 words</td></tr>
+<tr><td><strong>Where it's used</strong></td><td>Applications, exhibition text, the work pages of your website</td><td>Press, programs, your About page, application forms</td></tr>
+</tbody></table></div>
+<p>You need both, and they shouldn't repeat each other. <a href="/resources/bio-cv">Keep your bio &amp; CV current</a> covers the bio.</p>
+<h2>Adapting your statement for a grant, residency or open call</h2>
+<p>Start from your full statement and tailor it: answer the exact prompt, use the call's own language, lead with the work most relevant to the opportunity, and trim to the word limit. Grant panels usually also want to know what comes next, so add a sentence or two about the project the funding would support. <a href="/resources/standout-application">Writing an application that stands out</a> and <a href="/resources/tailoring-materials">tailoring materials per opportunity</a> go further.</p>
+<h2>Mistakes to avoid</h2>
+<ul>
+<li><strong>Art jargon.</strong> Words like "liminal," "interrogate" and "juxtapose" make work sound like everyone else's. Say what you see and do.</li>
+<li><strong>Opening with your childhood.</strong> Start with the work you make now.</li>
+<li><strong>Listing shows and awards.</strong> Those belong in your <a href="/resources/bio-cv">bio and CV</a>.</li>
+<li><strong>Explaining every piece.</strong> A statement covers a body of work. Titles and images can do the rest.</li>
+<li><strong>Writing in the third person.</strong> Statements are first person. Bios are usually third.</li>
+</ul>`,
+faqs:[
+{q:"How long should an artist statement be?",a:"Most run 100 to 300 words. Keep a version of two or three sentences too, and always follow an application's word limit."},
+{q:"Should an artist statement be in first or third person?",a:"First person. Your bio is the piece that's usually written in the third person."},
+{q:"What should an artist statement include?",a:"What you make, why you make it and how, in plain language. Mention process and materials only where they shape the meaning."},
+{q:"How do I start an artist statement?",a:"With what you make, in one plain sentence, such as 'I paint the salt marshes near my home.' Skip childhood stories and broad claims about art."},
+{q:"Can I copy an artist statement example?",a:"Use examples for structure and tone, not wording. A statement only works when it describes your own work in your own words."},
+{q:"How often should I update my artist statement?",a:"A couple of times a year, and whenever your work changes direction. Keep older versions, since applications sometimes ask about past bodies of work."},
+],
+keepReading:[
+{title:"Keep your bio & CV current",href:"/resources/bio-cv"},
+{title:"Writing an application that stands out",href:"/resources/standout-application"},
+{title:"Reuse your materials",href:"/resources/reuse-materials"},
+],
+cta:"Allegory Art Studio's Profile Vault keeps your long and short statements, bios and CVs in one place, labeled and ready to tailor for each application.",
+},
 
 {cat:"materials", kind:"Guide", id:"bio-cv", title:"Keep your bio & CV current", dek:"What belongs on each, how to format them, and a rhythm for keeping them up to date.",
 body:`<p>Your bio and CV do different jobs. The bio introduces you warmly; the CV lists your record. Keeping both current means you're always ready when an opportunity appears.</p>
