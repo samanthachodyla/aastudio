@@ -29,6 +29,12 @@ const Settings = () => {
   const [qbCompany, setQbCompany] = useState("");
   const [qbBusy, setQbBusy] = useState(false);
 
+  // ---- Native Shopify connection (pull store orders into the studio) ----
+  const [shopConnected, setShopConnected] = useState(false);
+  const [shopName, setShopName] = useState("");
+  const [shopInput, setShopInput] = useState("");
+  const [shopBusy, setShopBusy] = useState(false);
+
   useEffect(() => {
     if (!QUICKBOOKS_ENABLED) return;
     // Toast + clean up the ?quickbooks= flag the OAuth callback redirects back with.
@@ -83,6 +89,64 @@ const Settings = () => {
       toast.error("Couldn't reach QuickBooks. Please try again.");
     } finally {
       setQbBusy(false);
+    }
+  };
+
+  // Shopify: toast on OAuth return, and load the current connection for the UI.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sh = params.get("shopify");
+    if (sh === "connected") toast.success("Shopify connected. Your store orders will sync to your studio.");
+    else if (sh === "error") toast.error("Couldn't connect Shopify. Please try again.");
+    if (sh) window.history.replaceState({}, "", "/settings");
+    if (!user?.id) return;
+    (async () => {
+      const { data } = await supabase
+        .from("shopify_connections")
+        .select("shop")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (data) { setShopConnected(true); setShopName(data.shop || ""); }
+    })();
+  }, [user?.id]);
+
+  const connectShopify = async () => {
+    const shop = shopInput.trim();
+    if (!shop) { toast.error("Enter your Shopify store URL first."); return; }
+    setShopBusy(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { toast.error("Please sign in again."); setShopBusy(false); return; }
+      const res = await fetch("/api/shopify/auth", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ shop }),
+      });
+      const json = await res.json();
+      if (json.authUrl) { window.location.href = json.authUrl; return; }
+      toast.error(json.error || "Couldn't start the Shopify connection.");
+    } catch {
+      toast.error("Couldn't reach Shopify. Please try again.");
+    } finally {
+      setShopBusy(false);
+    }
+  };
+
+  const disconnectShopify = async () => {
+    setShopBusy(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { toast.error("Please sign in again."); setShopBusy(false); return; }
+      const res = await fetch("/api/shopify/disconnect", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
+      if (res.ok) { setShopConnected(false); setShopName(""); toast.success("Shopify disconnected."); }
+      else toast.error("Couldn't disconnect. Please try again.");
+    } catch {
+      toast.error("Couldn't reach Shopify. Please try again.");
+    } finally {
+      setShopBusy(false);
     }
   };
 
@@ -264,17 +328,46 @@ const Settings = () => {
               </div>
             </div>
 
-            {/* Shopify (native, next) */}
-            <div className="flex items-center justify-between gap-4 p-4">
-              <div className="min-w-0">
-                <div className="font-medium">Shopify</div>
-                <p className="text-sm text-muted-foreground mt-0.5">
-                  Bring your online store orders into your studio.
-                </p>
+            {/* Shopify (native). Admin-only during setup; drop the isAdmin check
+                to open it to all members once the Shopify app is approved. */}
+            <div className="p-4">
+              <div className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <div className="font-medium">Shopify</div>
+                  <p className="text-sm text-muted-foreground mt-0.5">
+                    Bring your online store orders into your studio.
+                  </p>
+                </div>
+                <div className="shrink-0">
+                  {isAdmin ? (
+                    shopConnected ? (
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-muted-foreground hidden sm:inline">
+                          {shopName ? `Connected · ${shopName}` : "Connected"}
+                        </span>
+                        <Button variant="outline" size="sm" className="rounded-sm" onClick={disconnectShopify} disabled={shopBusy}>
+                          {shopBusy ? "…" : "Disconnect"}
+                        </Button>
+                      </div>
+                    ) : null
+                  ) : (
+                    <Button size="sm" variant="outline" className="rounded-sm" disabled>Coming soon</Button>
+                  )}
+                </div>
               </div>
-              <div className="shrink-0">
-                <Button size="sm" variant="outline" className="rounded-sm" disabled>Coming soon</Button>
-              </div>
+              {isAdmin && !shopConnected && (
+                <div className="flex items-center gap-2 mt-3 max-w-md">
+                  <Input
+                    value={shopInput}
+                    onChange={(e) => setShopInput(e.target.value)}
+                    placeholder="your-store.myshopify.com"
+                    aria-label="Shopify store URL"
+                  />
+                  <Button size="sm" className="rounded-sm shrink-0" onClick={connectShopify} disabled={shopBusy}>
+                    {shopBusy ? "Connecting…" : "Connect"}
+                  </Button>
+                </div>
+              )}
             </div>
 
             {/* Everything else, via Zapier */}
