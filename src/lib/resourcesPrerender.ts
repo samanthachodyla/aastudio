@@ -109,7 +109,8 @@ export function guideHTML(g: ResGuide): string {
 
   const cta =
     '<div class="g-cta"><p>' + esc(g.cta || "Allegory Art Studio does this part for you.") +
-    ' <a href="/#pricing">Start your 7-day free trial →</a></p></div>';
+    ' <a href="/#pricing">Start your 7-day free trial →</a>' +
+    ' Prefer to pay yearly? Code <strong>WELCOME20</strong> takes 20% off an annual plan.</p></div>';
 
   const keepReading =
     '<div class="g-related"><div class="g-related-label">Keep reading</div><ul>' +

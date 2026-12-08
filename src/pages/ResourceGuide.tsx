@@ -107,7 +107,8 @@ const ResourceGuide = () => {
             <div className="g-cta">
               <p>
                 {guide.cta || "Allegory Art Studio does this part for you."}{" "}
-                <Link to="/#pricing">Start your 7-day free trial →</Link>
+                <Link to="/#pricing">Start your 7-day free trial →</Link>{" "}
+                Prefer to pay yearly? Code <strong>WELCOME20</strong> takes 20% off an annual plan.
               </p>
             </div>
             <div className="g-related">
