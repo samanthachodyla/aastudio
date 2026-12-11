@@ -172,6 +172,18 @@ async function handleUnlock(body: any, db: any) {
   return json({ first_person: lead.first_person, third_person: lead.third_person, viewToken: lead.view_token });
 }
 
+// View an unlocked statement by its unguessable token (the /statement/[token] page).
+// deno-lint-ignore no-explicit-any
+async function handleView(body: any, db: any) {
+  const token = String(body.token || "").trim();
+  if (!token) return json({ error: "invalid_input" }, 400);
+  const { data: lead } = await db.from("statement_leads")
+    .select("first_person, third_person, name, unlocked_at")
+    .eq("view_token", token).maybeSingle();
+  if (!lead || !lead.unlocked_at) return json({ error: "not_found" }, 404);
+  return json({ first_person: lead.first_person, third_person: lead.third_person, name: lead.name });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -187,6 +199,7 @@ Deno.serve(async (req) => {
   try {
     if (body.action === "generate") return await handleGenerate(req, body, db);
     if (body.action === "unlock") return await handleUnlock(body, db);
+    if (body.action === "view") return await handleView(body, db);
     return json({ error: "unknown_action" }, 400);
   } catch (e) {
     console.error("[statement-free]", e instanceof Error ? e.message : String(e));

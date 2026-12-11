@@ -1,9 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import { Seo } from "@/components/Seo";
 import { isLaunched, toLiveLanding } from "@/lib/landingLive";
 import { saveFbMatch } from "@/lib/fbMatch";
+import FreeStatementGenerator from "@/components/FreeStatementGenerator";
+import { statementGenLive } from "@/lib/statementGen";
 import landingHtml from "./landing.html?raw";
 
 // Before Aug 1 2026 the waitlist page shows; from launch, the live homepage.
@@ -27,6 +29,7 @@ const pageHtml = isLaunched() ? toLiveLanding(landingHtml) : landingHtml;
 export default function Landing() {
   const { session, loading } = useAuth();
   const ref = useRef<HTMLDivElement>(null);
+  const [genOpen, setGenOpen] = useState(false);
 
   useEffect(() => {
     const host = ref.current;
@@ -260,6 +263,16 @@ export default function Landing() {
     };
     planButtons.forEach((b) => b.addEventListener("click", onPlanClick));
 
+    // ---- Free Artist Statement Generator: reveal the section + open the modal.
+    // Stays hidden unless the feature is live (flag + Turnstile key present).
+    const genSection = root.querySelector<HTMLElement>("#statement-gen");
+    const genButtons = Array.from(root.querySelectorAll<HTMLElement>("[data-statement-gen]"));
+    const onGenClick = (e: Event) => { e.preventDefault(); setGenOpen(true); };
+    if (statementGenLive()) {
+      if (genSection) { genSection.hidden = false; genSection.style.display = ""; }
+      genButtons.forEach((b) => b.addEventListener("click", onGenClick));
+    }
+
     return () => {
       submitBindings.forEach(([form, h]) => form.removeEventListener("submit", h));
       window.removeEventListener("resize", aasFit);
@@ -273,6 +286,7 @@ export default function Landing() {
       popCloseEls.forEach((el) => el.removeEventListener("click", closePopup));
       popForm?.removeEventListener("submit", onPopSubmit);
       planButtons.forEach((b) => b.removeEventListener("click", onPlanClick));
+      genButtons.forEach((b) => b.removeEventListener("click", onGenClick));
     };
   }, []);
 
@@ -283,6 +297,7 @@ export default function Landing() {
     <>
       <Seo canonicalPath="/" />
       <div ref={ref} dangerouslySetInnerHTML={{ __html: pageHtml }} />
+      <FreeStatementGenerator open={genOpen} onClose={() => setGenOpen(false)} />
     </>
   );
 }

@@ -207,6 +207,8 @@
 .allegory-lp .feat-grid.pro-grid{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto}
 /* ----------  Comparison: old way vs Allegory  ---------- */
 .allegory-lp .vs{background:var(--bg-2)}
+.allegory-lp .stmtgen{background:var(--bg-2)}
+.allegory-lp .stmtgen-cta{margin-top:26px}
 .allegory-lp .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:920px;margin:0 auto}
 .allegory-lp .vs-col{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:36px 34px}
 .allegory-lp .vs-col.old{background:transparent;border-style:dashed}
@@ -718,6 +720,19 @@
           <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Agreements and invoices generated for you with the click of a button</li>
           <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Thoughtfully designed by an arts administrator with over 15 years of experience working with artists</li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== Free tool: Artist Statement Generator (hidden until enabled in Landing.tsx) ===== -->
+<section id="statement-gen" class="stmtgen" hidden style="display:none">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Free tool</span>
+      <h2>Write your artist statement <br class="brk">in about three minutes.</h2>
+      <p>Answer six short questions in your own words and get a clear, honest statement in first and third person. No art-school jargon, nothing made up, free to use.</p>
+      <div class="stmtgen-cta reveal">
+        <button type="button" class="btn btn-solid" data-statement-gen>Write my statement</button>
       </div>
     </div>
   </div>
