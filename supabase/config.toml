@@ -11,3 +11,8 @@ verify_jwt = true
 
 [functions.marketing-intelligence]
 verify_jwt = true
+
+# Public: called from the marketing site by anonymous visitors. Abuse is held
+# off by Cloudflare Turnstile + per-IP daily limits inside the function itself.
+[functions.statement-free]
+verify_jwt = false
