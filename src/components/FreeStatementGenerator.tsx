@@ -48,12 +48,12 @@ interface QStep {
   hint: string;
 }
 const STEPS: QStep[] = [
-  { key: "basics", title: "First, the basics", hint: "Your name goes in the statement. Pronouns shape the third-person version." },
-  { key: "context", title: "Where will you use it?", hint: "This just helps us pitch the tone. Nothing here is locked in." },
-  { key: "what", title: "What do you make?", hint: "Be concrete. What would someone see if they walked up to it? Medium, subject, scale." },
-  { key: "how", title: "How do you make it?", hint: "One or two real details of your process: a material, a tool, a step, a habit." },
-  { key: "why", title: "Why do you make it?", hint: "The honest reason. A place, a person, a memory, an obsession. This is the heart of it, so take your time." },
-  { key: "takeaway", title: "What do you hope people notice?", hint: "Optional. One plain thing you'd like someone to walk away with." },
+  { key: "basics", title: "First, the basics", hint: "Your name and pronouns provide framework to the statement." },
+  { key: "context", title: "Where will you use the statement?", hint: "This helps pitch the tone." },
+  { key: "what", title: "What kind of work do you make?", hint: "Be specific. What would someone first see when they experience your work? Medium, subject, color palette, scale, etc. No need for full sentences, but the more detail, the better!" },
+  { key: "how", title: "How do you make your work?", hint: "One or two specific details about your process: a material you use, your favorite tools, a step in the creative process, a habit you practice, etc." },
+  { key: "why", title: "Why do you make artwork?", hint: "Think about your true why: a feeling, a memory, a person, a place, etc. This is the heart of your statement, so take your time with this answer." },
+  { key: "takeaway", title: "What do you hope people notice in your work?", hint: "One simple takeaway from experiencing your work." },
 ];
 
 export default function FreeStatementGenerator({
@@ -207,12 +207,12 @@ export default function FreeStatementGenerator({
           {/* ---------- intro ---------- */}
           {phase === "intro" && (
             <div className="mx-auto max-w-sm text-center">
-              <h2 className="font-display text-2xl">A statement that sounds like you</h2>
+              <h2 className="font-display text-2xl">An Artist Statement that sounds like you</h2>
               <p className="mt-3 text-sm leading-relaxed text-[#032419]/70">
-                Answer six short questions in your own words. You'll get a clear, honest artist
-                statement in both first and third person, with no art-school jargon and nothing made up.
-                It takes about three minutes.
+                In six short questions, you'll receive a clear artist statement, with no fluffy jargon,
+                that describes your creative practice to a tee.
               </p>
+              <p className="mt-3 text-xs font-medium uppercase tracking-wide text-[#032419]/50">~3 minutes to complete</p>
               <Button onClick={() => { setPhase("questions"); setStep(0); }} className="mt-6 w-full bg-[#032419] text-[#f7f5ef] hover:bg-[#032419]/90">
                 Start
               </Button>
@@ -229,13 +229,13 @@ export default function FreeStatementGenerator({
               <div className="mt-5 space-y-4">
                 {STEPS[step].key === "basics" && (
                   <>
-                    <Field label="Your name">
+                    <Field label="Your name:">
                       <Input value={a.name} onChange={(e) => set("name", e.target.value)} placeholder="Jordan Rivera" autoFocus />
                     </Field>
-                    <Field label="Pronouns (optional)">
+                    <Field label="Pronouns (optional):">
                       <Input value={a.pronouns} onChange={(e) => set("pronouns", e.target.value)} placeholder="she/her, they/them, he/him…" />
                     </Field>
-                    <Field label="What's your medium?">
+                    <Field label="Your medium:">
                       <Input value={a.medium} onChange={(e) => set("medium", e.target.value)} placeholder="Oil painting, ceramics, textile…" />
                     </Field>
                   </>
@@ -334,28 +334,24 @@ export default function FreeStatementGenerator({
           {/* ---------- results ---------- */}
           {phase === "results" && full && (
             <div className="mx-auto max-w-sm">
-              <h2 className="font-display text-xl">Your artist statement</h2>
+              <h2 className="font-display text-xl">Your artist statement!</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#032419]/70">
+                We made two versions for you, each valuable for the specific opportunities. Check your
+                email to see the full version, or sign up for Allegory Art Studio to receive an editable
+                version, right in the platform.
+              </p>
+
               <StatementCard title="First person" text={full.first_person} copied={copied === "fp"} onCopy={() => copy("fp", full.first_person)} />
               <StatementCard title="Third person" text={full.third_person} copied={copied === "tp"} onCopy={() => copy("tp", full.third_person)} />
 
-              {viewToken && (
-                <p className="mt-4 text-xs text-[#032419]/60">
-                  We also emailed you a link to this statement.
-                </p>
-              )}
-
-              <div className="mt-6 rounded-xl border border-[#e2ad44]/40 bg-[#e2ad44]/10 p-4">
-                <p className="font-display text-base">Want statements tuned to each gallery and grant?</p>
-                <p className="mt-1 text-sm text-[#032419]/70">
-                  The full generator inside Allegory learns your voice, reads an open call, and writes a
-                  version for each opportunity, plus length options and one-click revisions.
-                </p>
-                <Button asChild className="mt-3 w-full bg-[#e2ad44] text-[#032419] hover:bg-[#e2ad44]/90">
-                  <a href="/welcome">See it in Allegory</a>
+              <div className="mt-6 space-y-2">
+                <Button asChild className="w-full bg-[#e2ad44] text-[#032419] hover:bg-[#e2ad44]/90">
+                  <a href="/welcome">Sign up for Allegory Art Studio</a>
+                </Button>
+                <Button variant="outline" onClick={close} className="w-full border-[#032419]/20 text-[#032419] hover:bg-[#032419]/5">
+                  Done
                 </Button>
               </div>
-
-              <Button variant="ghost" onClick={close} className="mt-4 w-full text-[#032419]/70 hover:bg-[#032419]/5">Done</Button>
             </div>
           )}
         </div>
