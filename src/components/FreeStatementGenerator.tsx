@@ -127,10 +127,11 @@ export default function FreeStatementGenerator({
   const stepValid = (): boolean => {
     const s = STEPS[step];
     if (s.key === "basics") return a.name.trim().length > 0 && a.medium.trim().length > 0;
+    if (s.key === "context") return a.stage.trim().length > 0 && a.use.trim().length > 0;
     if (s.key === "what") return a.what.trim().length > 0;
     if (s.key === "why") return a.why.trim().length > 0;
-    if (s.key === "takeaway") return a.takeaway.trim().length > 0; // required: more detail = better
-    return true; // context, how optional
+    if (s.key === "takeaway") return a.takeaway.trim().length > 0;
+    return true; // how optional
   };
 
   // Email is collected up front on the intro, so generating also delivers: we
@@ -251,10 +252,10 @@ export default function FreeStatementGenerator({
 
                 {STEPS[step].key === "context" && (
                   <>
-                    <Field label="Where are you in your practice? (optional)">
+                    <Field label="Where are you in your practice?">
                       <Chips options={STAGES} value={a.stage} onPick={(v) => set("stage", v)} />
                     </Field>
-                    <Field label="Where will you use this first? (optional)">
+                    <Field label="Where will you use this first?">
                       <Chips options={USES} value={a.use} onPick={(v) => set("use", v)} />
                     </Field>
                   </>
@@ -384,11 +385,15 @@ function Teaser({ label, sentence }: { label: string; sentence: string }) {
   );
 }
 
-// A short preview (first couple of sentences); the full statement is emailed.
-function previewText(s: string, n = 2): string {
+// A short preview, about one and a half sentences; the full statement is emailed.
+function previewText(s: string): string {
   const parts = s.match(/[^.!?]+[.!?]+/g);
-  if (!parts || parts.length <= n) return s.trim();
-  return parts.slice(0, n).join(" ").trim() + " …";
+  if (!parts || parts.length === 0) return s.trim();
+  const first = parts[0].trim();
+  if (parts.length < 2) return first;
+  const words = parts[1].trim().replace(/[.!?]+$/, "").split(/\s+/);
+  const half = words.slice(0, Math.max(3, Math.ceil(words.length / 2))).join(" ");
+  return (first + " " + half).trim() + " …";
 }
 
 function PreviewCard({ title, text }: { title: string; text: string }) {

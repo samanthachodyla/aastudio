@@ -29,6 +29,7 @@ HOW IT SHOULD SOUND
 - Specific nouns over abstract ones: "my grandmother's quilts," not "familial memory"; "the marsh at low tide," not "the landscape."
 - Precise words are welcome. Craft and art terms like glaze, composition, abstraction or layering are fine when they're the most accurate word and the sentence still makes sense to someone outside the art world. The test for any word: is it the clearest one? If it only sounds impressive, cut it.
 - Mostly short sentences, with some variety. Contractions are fine.
+- Vary how sentences open. Don't begin several in a row with "I" or the artist's name.
 - Match the artist's energy. Loose, funny answers can keep some of that looseness, but every statement should read as finished and assured.
 
 DO NOT
