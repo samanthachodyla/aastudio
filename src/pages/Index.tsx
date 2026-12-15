@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, AlertCircle, Clock, DollarSign, Boxes, Inbox, Megaphone, CalendarClock } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
@@ -17,6 +17,16 @@ const Dashboard = () => {
   const { fullName, welcomeDismissed, dismissWelcome } = useUserProfile();
   const firstName = getFirstName(fullName);
   const refetchSubscription = useSubscription((s) => s.fetch);
+
+  // First-ever dashboard visit on this device: suppress the daily studio tip so a
+  // brand-new user isn't hit with it right after the welcome. Set once, read once.
+  const [isFirstVisit] = useState(() => {
+    try {
+      const KEY = "allegory.dash.visited.v1";
+      if (!localStorage.getItem(KEY)) { localStorage.setItem(KEY, "1"); return true; }
+    } catch { /* ignore */ }
+    return false;
+  });
 
   // Returning from a successful Stripe Checkout, confirm and refresh access.
   useEffect(() => {
@@ -182,41 +192,11 @@ const Dashboard = () => {
           </div>
         </div>
       )}
-      {/* Check-in panel */}
-      <section className="mb-12">
-        <div className="hairline-card overflow-hidden">
-          <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-            <div className="eyebrow">The morning brief</div>
-            <span className="text-[11px] text-muted-foreground italic font-display">
-              advisory, not just organized
-            </span>
-          </div>
-          <ul className="divide-y divide-border">
-            {checkin.map((item, i) => (
-              <li key={i} className="px-6 py-5 flex items-center gap-5">
-                <item.icon
-                  className={`h-4 w-4 shrink-0 ${item.tone === "alert" ? "text-destructive" : "text-muted-foreground"}`}
-                  strokeWidth={1.5}
-                />
-                <p className="flex-1 text-[15px] leading-snug">{item.text}</p>
-                {item.cta && (
-                  <Button asChild variant="ghost" size="sm" className="text-xs uppercase tracking-wider gap-1">
-                    <Link to={item.cta.to}>{item.cta.label} <ArrowUpRight className="h-3 w-3" /></Link>
-                  </Button>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Daily studio snippet popup (held back during the welcome, and on a
+          brand-new user's very first visit) */}
+      <StudioSnippetPopup enabled={!showWelcome && !isFirstVisit} />
 
-      {/* Daily studio snippet, shown once a day as a branded popup */}
-      <StudioSnippetPopup enabled={!showWelcome} />
-
-      {/* To-do */}
-      <DashboardTodos />
-
-      {/* Stats */}
+      {/* Stats: works in studio, revenue, and the rest of the bar */}
       <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-px bg-border mb-12 border border-border">
         {stats.map((s) => (
           <Link key={s.label} to={s.to} className="bg-background p-6 hover:bg-surface/40 transition-colors">
@@ -227,8 +207,11 @@ const Dashboard = () => {
         ))}
       </section>
 
+      {/* To-do */}
+      <DashboardTodos />
+
       {/* Two column: deadlines + recent works */}
-      <section className="grid md:grid-cols-2 gap-10">
+      <section className="grid md:grid-cols-2 gap-10 mb-12">
         <div>
           <div className="flex items-baseline justify-between mb-4">
             <h2 className="font-display text-2xl">On the horizon</h2>
@@ -323,6 +306,34 @@ const Dashboard = () => {
               </ul>
             );
           })()}
+        </div>
+      </section>
+
+      {/* Your studio brief (advisory check-in) */}
+      <section>
+        <div className="hairline-card overflow-hidden">
+          <div className="px-6 py-4 border-b border-border flex items-center justify-between">
+            <div className="eyebrow">Your studio brief</div>
+            <span className="text-[11px] text-muted-foreground italic font-display">
+              advisory, not just organized
+            </span>
+          </div>
+          <ul className="divide-y divide-border">
+            {checkin.map((item, i) => (
+              <li key={i} className="px-6 py-5 flex items-center gap-5">
+                <item.icon
+                  className={`h-4 w-4 shrink-0 ${item.tone === "alert" ? "text-destructive" : "text-muted-foreground"}`}
+                  strokeWidth={1.5}
+                />
+                <p className="flex-1 text-[15px] leading-snug">{item.text}</p>
+                {item.cta && (
+                  <Button asChild variant="ghost" size="sm" className="text-xs uppercase tracking-wider gap-1">
+                    <Link to={item.cta.to}>{item.cta.label} <ArrowUpRight className="h-3 w-3" /></Link>
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <StudioManagerBubble />

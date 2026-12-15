@@ -39,14 +39,13 @@ export function toLiveLanding(html: string): string {
   // effectively invisible.
   // "Start your studio" (data-plan="pro") opens Stripe Checkout directly for
   // Studio Pro monthly via the same a[data-plan] handler the pricing buttons use
-  // (falling back to the #pricing section if checkout can't start). "Sign in"
-  // goes to the login form. Stripe's hosted checkout can't switch plans on its
-  // own page, so the pricing section below is where visitors pick a different
-  // plan/cycle (e.g. Starter, or annual) if they don't want the Pro monthly default.
+  // (falling back to the #pricing section if checkout can't start). Stripe's
+  // hosted checkout can't switch plans on its own page, so the pricing section
+  // below is where visitors pick a different plan/cycle (e.g. Starter, or annual)
+  // if they don't want the Pro monthly default. Sign in lives in the top-right nav.
   out = out.replace(/<form class="signup"[\s\S]*?<\/form>/g,
     '<div class="signup">' +
     '<a class="btn btn-solid" href="#pricing" data-plan="pro">Start your studio</a>' +
-    '<a class="btn btn-ghost" href="/login" style="margin-left:8px">Sign in</a>' +
     '</div>');
 
   // Final CTA section copy.
