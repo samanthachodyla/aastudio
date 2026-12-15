@@ -19,7 +19,6 @@ import {
   unlockStatement,
   statementErrorMessage,
   type FreeAnswers,
-  type GenerateResult,
 } from "@/lib/statementGen";
 
 declare global {
@@ -40,7 +39,7 @@ const EMPTY: FreeAnswers = {
   what: "", how: "", why: "", takeaway: "",
 };
 
-type Phase = "intro" | "questions" | "generating" | "gate" | "results";
+type Phase = "intro" | "questions" | "generating" | "results";
 
 interface QStep {
   key: keyof FreeAnswers | "basics" | "context";
@@ -67,7 +66,6 @@ export default function FreeStatementGenerator({
   const [step, setStep] = useState(0);
   const [a, setA] = useState<FreeAnswers>(EMPTY);
   const [token, setToken] = useState("");
-  const [gen, setGen] = useState<GenerateResult | null>(null);
   const [full, setFull] = useState<{ first_person: string; third_person: string } | null>(null);
   const [viewToken, setViewToken] = useState("");
   const [email, setEmail] = useState("");
@@ -124,15 +122,20 @@ export default function FreeStatementGenerator({
 
   if (!open) return null;
 
+  const emailValid = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
+
   const stepValid = (): boolean => {
     const s = STEPS[step];
     if (s.key === "basics") return a.name.trim().length > 0 && a.medium.trim().length > 0;
-    if (s.key === "context") return true; // optional
     if (s.key === "what") return a.what.trim().length > 0;
     if (s.key === "why") return a.why.trim().length > 0;
-    return true; // how, takeaway optional
+    if (s.key === "takeaway") return a.takeaway.trim().length > 0; // required: more detail = better
+    return true; // context, how optional
   };
 
+  // Email is collected up front on the intro, so generating also delivers: we
+  // generate, then immediately save the lead + fire the Mailchimp email, and
+  // land on the preview. The full statement goes to their inbox, not the screen.
   const runGenerate = async () => {
     if (TURNSTILE_SITE_KEY && !token) {
       setError("Please complete the human check above.");
@@ -141,34 +144,16 @@ export default function FreeStatementGenerator({
     setError("");
     setPhase("generating");
     try {
-      const r = await generateStatement(a, token);
-      setGen(r);
-      setPhase("gate");
+      const g = await generateStatement(a, token);
+      const r = await unlockStatement(g.leadId, email.trim(), consent);
+      setFull({ first_person: r.first_person, third_person: r.third_person });
+      setViewToken(r.viewToken);
+      setPhase("results");
     } catch (e) {
       setError(statementErrorMessage(e instanceof Error ? e.message : ""));
       setPhase("questions");
       setToken("");
       if (window.turnstile) try { window.turnstile.reset(); } catch { /* ignore */ }
-    }
-  };
-
-  const runUnlock = async () => {
-    if (!gen) return;
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
-      setError("Please enter a valid email.");
-      return;
-    }
-    setError("");
-    setBusy(true);
-    try {
-      const r = await unlockStatement(gen.leadId, email.trim(), consent);
-      setFull({ first_person: r.first_person, third_person: r.third_person });
-      setViewToken(r.viewToken);
-      setPhase("results");
-    } catch {
-      setError("We couldn't unlock your statement. Please try again.");
-    } finally {
-      setBusy(false);
     }
   };
 
@@ -213,10 +198,33 @@ export default function FreeStatementGenerator({
                 that describes your creative practice to a tee.
               </p>
               <p className="mt-3 text-xs font-medium uppercase tracking-wide text-[#032419]/50">~3 minutes to complete</p>
-              <Button onClick={() => { setPhase("questions"); setStep(0); }} className="mt-6 w-full bg-[#032419] text-[#f7f5ef] hover:bg-[#032419]/90">
+
+              <div className="mt-5 space-y-3 text-left">
+                <Field label="Your email:">
+                  <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@studio.com" autoFocus />
+                </Field>
+                <label className="flex items-start gap-2 text-xs text-[#032419]/70">
+                  <Checkbox checked={consent} onCheckedChange={(v) => setConsent(!!v)} className="mt-0.5" />
+                  <span>Send me occasional tips for working artists from Allegory Art Studio. You can unsubscribe anytime.</span>
+                </label>
+              </div>
+
+              {error && <p className="mt-3 text-left text-sm text-[#e27a55]">{error}</p>}
+
+              <Button
+                onClick={() => {
+                  if (!emailValid) { setError("Please enter a valid email."); return; }
+                  setError(""); setPhase("questions"); setStep(0);
+                }}
+                disabled={!emailValid}
+                className="mt-5 w-full bg-[#032419] text-[#f7f5ef] hover:bg-[#032419]/90"
+              >
                 Start
               </Button>
-              <p className="mt-3 text-xs text-[#032419]/50">Free. No account needed.</p>
+              <p className="mt-3 text-xs leading-relaxed text-[#032419]/50">
+                We'll email your statement to you. You can also access and edit it inside Allegory Art
+                Studio with a subscription.
+              </p>
             </div>
           )}
 
@@ -232,7 +240,7 @@ export default function FreeStatementGenerator({
                     <Field label="Your name:">
                       <Input value={a.name} onChange={(e) => set("name", e.target.value)} placeholder="Jordan Rivera" autoFocus />
                     </Field>
-                    <Field label="Pronouns (optional):">
+                    <Field label="Pronouns:">
                       <Input value={a.pronouns} onChange={(e) => set("pronouns", e.target.value)} placeholder="she/her, they/them, he/him…" />
                     </Field>
                     <Field label="Your medium:">
@@ -304,33 +312,6 @@ export default function FreeStatementGenerator({
             </div>
           )}
 
-          {/* ---------- gate ---------- */}
-          {phase === "gate" && gen && (
-            <div className="mx-auto max-w-sm">
-              <h2 className="font-display text-xl">Your statement is ready</h2>
-              <p className="mt-2 text-sm text-[#032419]/60">Here's how it opens. Enter your email to read the whole thing and get a link to keep.</p>
-
-              <Teaser label="First person" sentence={gen.firstSentence.first_person} />
-              <Teaser label="Third person" sentence={gen.firstSentence.third_person} />
-
-              <div className="mt-5 space-y-3">
-                <Field label="Email">
-                  <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoFocus />
-                </Field>
-                <label className="flex items-start gap-2 text-xs text-[#032419]/70">
-                  <Checkbox checked={consent} onCheckedChange={(v) => setConsent(!!v)} className="mt-0.5" />
-                  <span>Send me occasional tips for working artists from Allegory Art Studio. You can unsubscribe anytime.</span>
-                </label>
-              </div>
-
-              {error && <p className="mt-4 text-sm text-[#e27a55]">{error}</p>}
-
-              <Button onClick={runUnlock} disabled={busy} className="mt-5 w-full bg-[#032419] text-[#f7f5ef] hover:bg-[#032419]/90">
-                {busy ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Unlocking…</> : "Read my full statement"}
-              </Button>
-            </div>
-          )}
-
           {/* ---------- results ---------- */}
           {phase === "results" && full && (
             <div className="mx-auto max-w-sm">
@@ -341,8 +322,10 @@ export default function FreeStatementGenerator({
                 version, right in the platform.
               </p>
 
-              <StatementCard title="First person" text={full.first_person} copied={copied === "fp"} onCopy={() => copy("fp", full.first_person)} />
-              <StatementCard title="Third person" text={full.third_person} copied={copied === "tp"} onCopy={() => copy("tp", full.third_person)} />
+              <PreviewCard title="First person" text={previewText(full.first_person)} />
+              <PreviewCard title="Third person" text={previewText(full.third_person)} />
+
+              <p className="mt-3 text-xs text-[#032419]/60">The full version is on its way to {email}.</p>
 
               <div className="mt-6 space-y-2">
                 <Button asChild className="w-full bg-[#e2ad44] text-[#032419] hover:bg-[#e2ad44]/90">
@@ -397,6 +380,23 @@ function Teaser({ label, sentence }: { label: string; sentence: string }) {
         <div className="h-3 w-11/12 rounded bg-[#032419]/10 blur-[1.5px]" />
         <div className="h-3 w-4/5 rounded bg-[#032419]/10 blur-[1.5px]" />
       </div>
+    </div>
+  );
+}
+
+// A short preview (first couple of sentences); the full statement is emailed.
+function previewText(s: string, n = 2): string {
+  const parts = s.match(/[^.!?]+[.!?]+/g);
+  if (!parts || parts.length <= n) return s.trim();
+  return parts.slice(0, n).join(" ").trim() + " …";
+}
+
+function PreviewCard({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="mt-4 rounded-xl border border-[#032419]/10 bg-white/60 p-4">
+      <p className="text-[11px] uppercase tracking-wide text-[#032419]/50">{title}</p>
+      <p className="mt-1 font-display text-[15px] leading-relaxed">{text}</p>
+      <p className="mt-2 text-xs text-[#032419]/45">Full version in your inbox.</p>
     </div>
   );
 }
