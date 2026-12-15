@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Seo } from "@/components/Seo";
 import { computePricing, money, num, type PricingInputs } from "@/lib/pricing";
@@ -29,6 +29,22 @@ export default function PricingCalculator() {
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const cookie = (n: string) => {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]+)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  };
+
+  // GA4 "tool used": fire once per visit, the first time someone touches an input,
+  // so Anne can see how many people actually use the calculator (not just land on it).
+  const used = useRef(false);
+  const markUsed = () => {
+    if (used.current) return;
+    used.current = true;
+    try {
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "calculator_used", { tool: "pricing_calculator" });
+    } catch { /* analytics is best-effort */ }
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErr("");
@@ -37,6 +53,12 @@ export default function PricingCalculator() {
       return;
     }
     setBusy(true);
+    // Shared event id so the browser Pixel Lead and the server CAPI Lead de-dupe
+    // into one Meta conversion (same pattern as the homepage forms).
+    const eventId = (crypto as { randomUUID?: () => string }).randomUUID?.()
+      ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const gaCookie = cookie("_ga");
+    const gaClientId = gaCookie ? gaCookie.split(".").slice(-2).join(".") : "";
     try {
       const res = await fetch("/api/subscribe", {
         method: "POST",
@@ -46,13 +68,26 @@ export default function PricingCalculator() {
           first_name: name.trim(),
           source: "pricing-calculator",
           event_name: "Lead",
+          event_id: eventId,
           event_source_url: window.location.href,
           referrer: document.referrer || "",
           user_agent: navigator.userAgent,
+          fbp: cookie("_fbp"),
+          fbc: cookie("_fbc"),
+          ga_client_id: gaClientId,
         }),
       });
       if (!res.ok) throw new Error("subscribe failed");
       setSent(true);
+      // GA4 lead conversion, tagged form_location so the calculator reads as its
+      // own lead source alongside the footer/popup newsletter signups.
+      try {
+        (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "newsletter_signup", { form_location: "pricing_calculator" });
+      } catch { /* analytics is best-effort */ }
+      // Matching Meta Pixel Lead; eventID dedupes it with the server CAPI Lead.
+      try {
+        (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead", { content_name: "pricing_calculator", form_location: "pricing_calculator" }, { eventID: eventId });
+      } catch { /* analytics is best-effort */ }
     } catch {
       setErr("Something went wrong. Try again, or email hello@allegoryartstudio.com.");
     } finally {
@@ -99,7 +134,7 @@ export default function PricingCalculator() {
         <section className="block">
           <div className="wrap">
             <div className="calc">
-              <div className="calc-panel">
+              <div className="calc-panel" onInput={markUsed}>
                 <div className="calc-row">
                   <div className="calc-field">
                     <label htmlFor="pc-w">Width (inches)</label>
