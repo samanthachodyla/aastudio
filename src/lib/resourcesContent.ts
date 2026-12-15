@@ -779,6 +779,51 @@ body:`<p>A blank page is the enemy of a good statement. Answer these prompts in 
 <li>Make a long version (250–300 words) and a short one (2–3 sentences).</li>
 <li>Read it to someone who doesn't know your work, does it land?</li></ul></div>
 <p class="note">Keep your statement versions labeled and current in Allegory's Profile Vault, ready to tailor for each opportunity.</p>`},
+
+// ---------------- BUSINESS (app round-up / blog) ----------------
+{cat:"business", kind:"Guide", id:"art-business-software", title:"Stop juggling apps: run your whole art business in one place",
+dek:"The dozen tools most artists juggle to run a practice, and how one platform brings inventory, sales, contacts, documents and marketing together.",
+titleTag:"Art Business Software: Run Your Whole Studio in One Place | Allegory Art Studio",
+metaDescription:"Most artists run their business across Google Sheets, a calendar, Mailchimp and a folder of docs. See the tools you're juggling and how to bring them into one place.",
+updated:"2026-12-15",
+shortAnswer:"Most working artists run their business across a dozen tools: a spreadsheet for inventory, a calendar for deadlines, Mailchimp for their list, a folder of documents, and a stack of sticky notes. An all-in-one art business platform replaces them with one login, so inventory, sales, contacts, documents and marketing finally talk to each other.",
+body:`<h2>The hidden cost of a dozen apps</h2>
+<p>Ask a working artist how they run the business side and you'll hear a list: a spreadsheet for inventory, a calendar for deadlines, a newsletter tool for the mailing list, a folder of documents for bios and statements, and a stack of sticky notes for everything else. Each one works on its own. The problem is that none of them talk to each other.</p>
+<p>So a sale lives in one place, the collector's email in another, and the piece it was for in a third. Nothing connects, you re-type the same details over and over, and the admin quietly eats the time you'd rather spend making work.</p>
+<h2>The tools you're probably juggling</h2>
+<p>Here's the usual setup, and the single place each job can live instead.</p>
+<div class="g-table-wrap"><table class="g-table">
+<thead><tr><th>The job</th><th>What you might use now</th><th>In one studio</th></tr></thead>
+<tbody>
+<tr><td>Inventory</td><td>Google Sheets, Excel, Apple Numbers</td><td>Inventory</td></tr>
+<tr><td>Deadlines &amp; opportunities</td><td>Google Calendar, Apple Notes, sticky notes</td><td>Opportunities &amp; deadlines</td></tr>
+<tr><td>Contacts &amp; collectors</td><td>Google Contacts, a spreadsheet</td><td>Contacts &amp; CRM</td></tr>
+<tr><td>Bios, CVs &amp; statements</td><td>Google Docs, Word, Dropbox</td><td>Profile Vault</td></tr>
+<tr><td>Pricing</td><td>Guesswork, online calculators</td><td>Pricing calculator</td></tr>
+<tr><td>Marketing &amp; newsletters</td><td>Mailchimp, Canva, Later</td><td>Marketing assistant</td></tr>
+<tr><td>Email with collectors</td><td>A cluttered inbox</td><td>Communications</td></tr>
+<tr><td>Artist statements</td><td>ChatGPT, a blank page</td><td>Artist Statement Generator</td></tr>
+</tbody></table></div>
+<p>A couple of these are worth doing right where you are. The free <a href="/pricing-calculator">art pricing calculator</a> gives you a defensible price for any piece, and the free <a href="/artist-statement-generator">artist statement generator</a> writes a clear statement in first and third person. Both are starting points you can use today.</p>
+<h2>What changes when it's one place</h2>
+<p>The win isn't a shorter app list. It's that the pieces connect. Log a sale and the artwork is marked sold, the collector is saved to your contacts, and the invoice is ready, all from one action.</p>
+<div class="keybox"><h4>One login instead of twelve</h4><ul>
+<li>Every artwork, sale and deadline in one view, not scattered across tabs.</li>
+<li>Statements, bios, CVs and images in a Profile Vault, ready to tailor to each gallery and grant.</li>
+<li>Agreements and invoices generated for you, not rebuilt from a template each time.</li>
+<li>The tools you already trust, like QuickBooks, Shopify, Gmail and Stripe, connected right in.</li></ul></div>
+<h2>Keep the tools you love, drop the busywork</h2>
+<p>Moving to one platform doesn't mean giving up QuickBooks or your Shopify store. It means they feed one system instead of sitting in their own corners. Your accounting still lives in QuickBooks, your online orders still come through Shopify, and both show up where the rest of your studio already is.</p>
+<p class="note">Built for how an art practice actually works, by an arts administrator with over 15 years alongside working artists.</p>`,
+faqs:[
+{q:"What software do artists use to run their business?",a:"Most use a mix: a spreadsheet for inventory, a calendar for deadlines, a newsletter tool like Mailchimp, a document folder for bios and statements, and often QuickBooks or Shopify for money and sales. The downside is that none of them connect, so the same details get re-entered again and again."},
+{q:"Is there an all-in-one platform for artists?",a:"Yes. Allegory Art Studio brings inventory, sales, contacts, opportunities, documents and marketing into one place, built specifically for working artists rather than adapted from a generic business tool."},
+{q:"Do I have to give up QuickBooks or Shopify?",a:"No. Those connect to Allegory, so your accounting and online orders flow into the same place as the rest of your studio instead of living in separate apps."}],
+keepReading:[
+{title:"How to price your artwork",href:"/resources/how-to-price"},
+{title:"Artist statement examples, and how to write your own",href:"/resources/artist-statement"},
+{title:"Do you need a studio manager?",href:"/resources/need-studio-manager"}],
+cta:"See everything one studio can replace, and start your free trial."},
 ];
 
 export const catById = (id: string): ResCat | undefined => CATS.find((c) => c.id === id);

@@ -34,6 +34,7 @@ const MarketingPage = lazy(() => import("./pages/MarketingPage.tsx"));
 const PricingCalculator = lazy(() => import("./pages/PricingCalculator.tsx"));
 const ResourceGuide = lazy(() => import("./pages/ResourceGuide.tsx"));
 const StatementView = lazy(() => import("./pages/StatementView.tsx"));
+const StatementGenerator = lazy(() => import("./pages/StatementGenerator.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 import { TierGate } from "./components/TierGate";
 import { AuthProvider } from "./lib/auth";
@@ -80,6 +81,7 @@ const App = () => (
               <Route path="/plans" element={<MarketingPage slug="plans" />} />
               <Route path="/faq" element={<MarketingPage slug="faq" />} />
               <Route path="/pricing-calculator" element={<PricingCalculator />} />
+              <Route path="/artist-statement-generator" element={<StatementGenerator />} />
               <Route path="/resources" element={<Resources />} />
               <Route path="/resources/:slug" element={<ResourceGuide />} />
               {/* Public saved artist statement (free generator deliverable) */}

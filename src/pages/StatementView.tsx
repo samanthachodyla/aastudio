@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Copy, Check, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Seo } from "@/components/Seo";
 import { viewStatement } from "@/lib/statementGen";
 
 export default function StatementView() {
@@ -32,6 +33,8 @@ export default function StatementView() {
 
   return (
     <div className="min-h-screen bg-[#f7f5ef] text-[#032419]">
+      {/* Personal, shareable-by-link deliverable: keep it out of search. */}
+      <Seo title="Your artist statement | Allegory Art Studio" canonicalPath="/statement" noindex />
       <header className="border-b border-[#032419]/10">
         <div className="mx-auto flex max-w-2xl items-center gap-2 px-5 py-4">
           <Sparkles className="h-4 w-4 text-[#e2ad44]" />
