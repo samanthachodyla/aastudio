@@ -313,7 +313,7 @@ const Dashboard = () => {
       <section>
         <div className="hairline-card overflow-hidden">
           <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-            <div className="eyebrow">Your studio brief</div>
+            <div className="eyebrow">Daily brief</div>
             <span className="text-[11px] text-muted-foreground italic font-display">
               advisory, not just organized
             </span>
